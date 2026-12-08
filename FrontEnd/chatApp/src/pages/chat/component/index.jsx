@@ -121,7 +121,7 @@ function ChatPage({ currentUser, socket }) {
   };
 
   return (
-    <div className="app-shell flex items-center justify-center p-4">
+    <div className="app-shell flex items-center justify-center p-0 sm:p-4">
       <div className="whatsapp-panel flex flex-col overflow-hidden md:flex-row">
         {!isJoined ? (
           <div className="flex w-full items-center justify-center bg-[#111b21] p-6">
@@ -167,7 +167,7 @@ function ChatPage({ currentUser, socket }) {
           </div>
         ) : (
           <>
-            <aside className="chat-sidebar flex w-full max-w-[360px] flex-col bg-[#111b21]">
+            <aside className="chat-sidebar hidden w-full max-w-[360px] flex-col bg-[#111b21] md:flex">
               <div className="flex items-center justify-between border-b border-white/10 bg-[#202c33] px-4 py-3">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2a3942] text-sm font-semibold text-white">
@@ -180,13 +180,6 @@ function ChatPage({ currentUser, socket }) {
                     <p className="text-[11px] text-green-300">online</p>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLeaveRoom}
-                  className="rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-[#d1d7db] transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300"
-                >
-                  Leave room
-                </button>
               </div>
 
               <div className="search-box m-3 flex items-center gap-2 rounded-full px-3 py-2 text-sm text-[#d1d7db]">
@@ -215,13 +208,16 @@ function ChatPage({ currentUser, socket }) {
                     <p className="text-[11px] text-[#8696a0]">online now</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 text-lg text-[#aebac1]">
-                  <span>⌕</span>
-                  <span>⋯</span>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleLeaveRoom}
+                  className="shrink-0 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-[#d1d7db] transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300"
+                >
+                  Leave room
+                </button>
               </header>
 
-              <div className="flex-1 overflow-y-auto bg-[url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center p-4">
+              <div className="chat-messages flex-1 overflow-y-auto bg-[url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center p-4">
                 <div className="mx-auto flex max-w-4xl flex-col gap-3">
                   {messages.map((item, index) => (
                     <div
